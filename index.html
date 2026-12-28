@@ -8,7 +8,7 @@
 #stage{position:relative}#zoom{position:absolute;right:6px;top:5px;padding:6px;font-size:12px}
 @media(max-width:740px){main{padding:10px}h1{margin:10px 0;font-size:23px}section{padding:6px}#stage:has(#before:not([hidden])){flex-direction:column}#stage:has(#before:not([hidden])) canvas{max-width:32dvh}#film button{width:54px}#stage{min-height:0}#stage figure{width:100%}}
 </style>
-<main><header>◆ GIOWA　 /　COMPANION <b>1.5.0.4</b></header>
+<main><header>◆ GIOWA　 /　COMPANION <b>1.5.0.5</b></header>
 <h1>Laboratorio Pixel</h1>
 <div class="layout"><section><div id="stage"><button id="zoom">Ampliar</button><figure id="before" hidden><figcaption>Anterior · 1.5.0.2</figcaption><canvas id="old"></canvas></figure><figure><figcaption id="label">Actual</figcaption><canvas id="view"></canvas></figure></div>
 <nav><button id="back">◀</button><button id="play">Pausar</button><button id="next">▶</button><input type="range" id="seek" min="0" value="0"><output id="count"></output></nav>
@@ -16,14 +16,14 @@
 <aside><small>SECUENCIA</small><select id="actions"></select>
 <label>Velocidad <output id="rate"></output><input type="range" id="speed" min=".25" max="2" step=".25" value="1"></label>
 <label>Duración del cuadro (ms) <input id="ms" type="number" min="20" max="2000"></label>
-<label><input type="checkbox" id="compare"> Comparar versiones</label>
+<label><input type="checkbox" id="line"> Vista ilustrada siempre</label><label><input type="checkbox" id="compare"> Comparar versiones</label>
 <label><input type="checkbox" id="onion"> Mostrar pose anterior</label>
 <label><input type="checkbox" id="guides"> Guía de apoyo</label>
 <label><input type="checkbox" id="alt"> Shiny</label>
 <label><input type="checkbox" id="flip"> Mirar a la derecha</label>
 <button id="voice">▷ Escuchar saludo</button>
 <small>EXPORTAR SECUENCIA</small><nav><button id="png">PNG</button><button id="bin">RGB565</button><button id="json">JSON</button></nav>
-<p>Vista mejorada de 480 × 480 px. Exportación de 60 × 60 px por cuadro. Los ajustes duran hasta cerrar o recargar esta página. El JSON incluye los tiempos y el formato para ESP32.</p></aside></div></main>
+<p>Pixel de 480 px. Al ampliar se muestra una interpretación ilustrada de 960 px. Exportación de 60 × 60 px por cuadro. Los ajustes duran hasta cerrar o recargar esta página. El JSON incluye los tiempos y el formato para ESP32.</p></aside></div></main>
 <script>const previous=(()=>{// Native 49 x 44 pixel reference, sampled from Giovanni's supplied GIF.
 const ref=new Image();ref.src='data:image/png;base64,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'
 const key='ABCDEFGHIJKLM'
@@ -304,13 +304,92 @@ function enhance(c){
  out.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(p.buffer),w,w),0,0)
  enlarged.set(c,out);return out
 }
-$('zoom').onclick=()=>{$('zoom').textContent=$('stage').classList.toggle('large')?'Cerrar':'Ampliar'}
+$('zoom').onclick=()=>{$('zoom').textContent=$('stage').classList.toggle('large')?'Cerrar':'Ampliar';show()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('stage').classList.contains('large'))$('zoom').click()})
 $('view').onclick=()=>run(!playing)
+// Independent line art for the large viewer. Coordinates on a 240-unit stage.
+function detail(g,j){
+ const a=$('actions').selectedIndex,p=2*Math.PI*j/action()[1],sn=Math.sin(p),cs=Math.cos(p),walk=a===0,dance=a===2,alt=$('alt').checked
+ const ink='#102e48',skin=alt?'#46ccae':'#58bbef',shade=alt?'#23958b':'#2886c5',dark=alt?'#17686b':'#206094',light=alt?'#a3f8de':'#abebff',red=alt?'#485ac4':'#ef493e'
+ function path(d,color,w=2.2,line=ink){const h=new Path2D(d);if(color){g.fillStyle=color;g.fill(h)}if(w){g.lineWidth=w;g.strokeStyle=line;g.stroke(h)}}
+ function group(x,y,r,fn){g.save();g.translate(x,y);g.rotate(r);fn();g.restore()}
+ function oval(x,y,w,h,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill()}
+ const air=a===1?Math.max(0,Math.sin((j-6)*Math.PI/14))*(j<21?30:0):dance?Math.max(0,Math.sin(p*2))*16:0
+ const bend=a===1?(j<6?j*1.7:j>=21?(27-j)*1.6:0):a===11?10*(1-j/7):0
+ const y=walk?4*Math.cos(2*p):a===10?-14: a===9?6+sn*2:bend-air+sn*1.6
+ const sway=walk?2*sn:dance?9*sn:a===7?4*sn:0
+ g.save();g.scale(2,2);g.lineJoin='round';g.lineCap='round'
+ if($('flip').checked){g.translate(240,0);g.scale(-1,1)}
+ group(142+sway,172+y,.11*Math.sin(p-.7),()=>{
+ path('M26 5 L49 -16 L53 9 L68 2 L62 23 L35 28Z',red)
+ path('M-9 -9 Q12 -4 27 8 Q54 21 83 -1 Q74 35 30 39 Q4 41 -12 28Z',skin)
+ path('M4 24 Q52 39 80 6 Q59 47 4 35Z',shade,0)
+ })
+ function leg(far){
+ const sign=far?-1:1,x=(far?107:147)+sway,dx=walk?sign*cs*25:sign*(air*.35+(a===10?sn*9:0)),lift=walk?Math.max(0,sign*sn)*22:air*.6+(a===10?12+sign*sn*6:0)
+ const z=222-lift-(far?3:0),h=z-177-y
+ group(x,177+y,0,()=>{
+ path('M-14 -6 Q-25 5 '+(dx-13)+' '+(h-10)+' L'+(dx+12)+' '+(h-8)+' Q22 1 14 -7Z',far?dark:shade)
+ group(dx,h,walk?-.24*lift/22:0,()=>{
+ path('M12 -14 Q18 -2 9 0 H-20 Q-27 -3 -19 -10 Q-15 -15 -6 -15 L-6 -18',far?shade:skin)
+ path('M-22 -8 L-27 -2 L-18 -3 Q-17 -8 -22 -8 M-12 -8 L-16 -1 L-7 -2 Q-7 -7 -12 -8','#fff9e7',1.5)
+ })
+ })
+ }
+ leg(true)
+ function arm(far){
+ const angle=walk?(far?1:-1)*cs*.85: a===6||a===10||air>4?2.2+sn*.24:a===5?1.45:.35+.13*sn
+ group(far?92:155,133,angle,()=>{
+ path('M-10 1 Q-16 12 -11 24 Q-14 34 -5 36 Q4 41 12 32 Q17 24 11 19 Q15 5 8 -2',far?shade:skin)
+ path('M-9 29 L-12 39 L-3 34 M-1 32 L1 42 L7 34 M8 30 L13 38 L14 29','#fff9e7',1.6)
+ path('M5 5 Q10 14 6 20',null,3,far?dark:light)
+ })
+ }
+ group(sway,y,0,()=>{
+ arm(true)
+ path('M144 105 L179 93 L173 123 L189 127 L170 151 L151 149Z',red)
+ path('M105 99 Q72 132 85 171 Q91 197 130 195 Q177 197 172 156 Q167 121 138 101Z',skin)
+ path('M87 163 Q114 196 169 161 Q162 202 112 192 Q92 187 87 163',shade,0)
+ path('M119 115 Q81 135 87 170 Q90 185 108 189 L134 165 L129 160 L145 140Z','#ffca54',1.7)
+ path('M95 164 Q96 144 115 135',null,4,'#ffe894')
+ })
+ leg(false)
+ group(sway,y,0,()=>{
+ group(105,93+(walk?2*sn:0),a===5?.17:dance?.17*sn:walk?.05*sn:a===9?-.12:0,()=>{
+ path('M31 -31 L61 -39 L57 -12 L72 -9 L54 13 L37 5Z',red)
+ const jaw=a===4?[.04,-.18,-.49,-.22,0,-.32,-.5,-.12,0][j]:a===9||a===5?-.54:a===6?.14:.02+.06*sn
+ group(14,8,-jaw,()=>{
+ path('M0 0 Q-13 56 -61 40 Q-70 37 -65 27 L-36 -10Z',skin)
+ path('M-4 -5 Q-12 40 -59 33 L-39 -8Z','#702338')
+ path('M-57 30 Q-40 12 -20 20 Q-36 35 -57 30','#fb7683',1)
+ path('M-58 32 L-58 21 L-49 32 M-26 28 L-27 17 L-19 23','#fff',1.6)
+ })
+ path('M16 7 Q19 28 5 37 Q36 43 51 17 Q60 -2 43 -30 Q37 -53 14 -53 Q-10 -57 -24 -39 Q-35 -31 -39 -13 L-69 -15 Q-87 -19 -88 -3 Q-90 11 -76 14 L-54 14 L-49 8 L-35 12 L-28 6Z',skin)
+ path('M12 33 Q39 23 44 -16 Q61 22 27 34Z',shade,0)
+ path('M-31 -18 Q-17 -35 3 -30 L-3 -4 L-31 -3Z',dark,0)
+ if(a===8||a===9||a===3&&j===29)path('M-3 -9 Q9 -22 22 -10',null,3)
+ else{
+ path('M-2 -5 Q-1 -38 13 -36 Q27 -31 23 -4Z','#fff',1.9)
+ oval(7,-17,7,12,'#b4262d');oval(5,-16,4,10,'#231a30');oval(8,-24,2.6,3,'white')
+ }
+ path('M-74 14 L-70 22 L-65 14 M-39 11 L-33 21 L-28 6 M-4 7 L1 17 L7 7','#fffdf1',1.7)
+ path('M-47 -12 Q-45 -22 -38 -16 M-75 -13 Q-74 -21 -68 -17',skin)
+ oval(-44,-11,2.2,3,ink);oval(-73,-9,2,2.6,ink)
+ path('M-21 -35 Q-10 -48 5 -47 M-81 -2 L-78 -6',null,4,light)
+ path('M28 -22 L33 -16 L27 -14Z M36 -10 L40 -5 L35 -4Z',shade,0)
+ })
+ arm(false)
+ })
+ if(a===7){for(let n=0;n<4;n++){const u=(j+3*n)%10/10;oval(49-42*u,114-15*Math.sin(u*3.14)+4*n,4,2.5,"#1287ce")}}
+ if([6,7,8,9].includes(a)){g.fillStyle=ink;g.font='bold 23px system-ui';g.fillText(['!','💧','♥','Z'][a-6],27,44+sn*6)}
+ g.restore()
+}
+
 function show(){
  for(const id of ['view','old']){
  if(id==='old'&&!$('compare').checked)continue
- const c=$(id);c.width=c.height=480;const g=c.getContext('2d')
+ const c=$(id);const hd=id==='view'&&($('line').checked||$('stage').classList.contains('large'))
+ c.width=c.height=hd?960:480;const g=c.getContext('2d');if(hd)g.scale(2,2)
  g.imageSmoothingEnabled=false
  g.fillStyle='#16375033';g.beginPath();g.ellipse(242,450,151,14,0,0,Math.PI*2);g.fill()
  if(action()[0]==='Caminar'){
@@ -318,10 +397,10 @@ function show(){
  for(let x=(i*24*($('flip').checked?-1:1))%72-72;x<480;x+=72)g.fillRect(x,462,28,4)
  }
  if($('guides').checked){g.fillStyle='#63fbd7';g.fillRect(0,448,480,3)}
- if(id==='view'&&$('onion').checked){g.globalAlpha=.28;g.drawImage(enhance(frames[(i+times.length-1)%times.length]),0,0);g.globalAlpha=1}
- g.drawImage(id==='old'?frame(i,previous):enhance(frames[i]),0,0,480,480)
+ if(id==='view'&&$('onion').checked){g.globalAlpha=.28;if(hd)detail(g,(i+times.length-1)%times.length);else g.drawImage(enhance(frames[(i+times.length-1)%times.length]),0,0);g.globalAlpha=1}
+ if(hd)detail(g,i);else g.drawImage(id==='old'?frame(i,previous):enhance(frames[i]),0,0,480,480)
  }
- $('label').textContent=action()[0]+' · 1.5.0.4'
+ $('label').textContent=action()[0]+' · 1.5.0.5'
  $('seek').value=i;$('count').value=(i+1)+' / '+times.length
  if(document.activeElement!==$('ms'))$('ms').value=times[i]
  Array.from($('film').children).forEach((b,j)=>b.classList.toggle('active',j===i))
@@ -351,6 +430,7 @@ function sheet(){
 ready.then(()=>{
  list.forEach(([name])=>$('actions').add(new Option(name,name)))
  $('actions').onchange=()=>{build(true);run(true)}
+ $('line').checked=innerWidth>=900;$('line').onchange=show
  $('compare').onchange=()=>{$('before').hidden=!$('compare').checked;show()}
  for(const id of ['alt','flip','guides','onion'])$(id).onchange=()=>build(false)
  $('play').onclick=()=>run(!playing);$('next').onclick=()=>go(i+1);$('back').onclick=()=>go(i-1)
@@ -368,5 +448,5 @@ ready.then(()=>{
  frames.forEach((c,j)=>{const p=c.getContext('2d').getImageData(0,0,60,60).data
  for(let k=0;k<p.length;k+=4)data.setUint16(j*7200+k/2,p[k+3]?((p[k]&248)<<8)|((p[k+1]&252)<<3)|(p[k+2]>>3):0xf81f,true)})
  save(new Blob([data]),'bin')}
- build(true);requestAnimationFrame(loop)
+ window.addEventListener("resize",show);build(true);requestAnimationFrame(loop)
 }).catch(err=>{$('label').textContent=String(err)})</script></html>
