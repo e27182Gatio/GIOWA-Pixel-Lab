@@ -7,8 +7,12 @@
 #stage.large #zoom{position:absolute;top:8px;right:8px}
 #stage{position:relative}#zoom{position:absolute;right:6px;top:5px;padding:6px;font-size:12px}
 @media(max-width:740px){main{padding:10px}h1{margin:10px 0;font-size:23px}section{padding:6px}#stage:has(#before:not([hidden])){flex-direction:column}#stage:has(#before:not([hidden])) canvas{max-width:32dvh}#film button{width:54px}#stage{min-height:0}#stage figure{width:100%}}
+#stage{background:linear-gradient(#ecf9da 0 76%,#d4eac1 76% 78%,#e3f4d1 78%);border:3px solid #546e73;box-shadow:inset 0 0 0 3px #fff9db}
+#stage figcaption{font:bold 14px monospace;letter-spacing:.5px}#stage.large #zoom{z-index:1}
+#stage.large canvas{max-width:min(84dvh,98vw,840px)}
+#stage.large:has(#before:not([hidden])) canvas{max-width:40dvh}
 </style>
-<main><header>◆ GIOWA　 /　COMPANION <b>1.5.0.5</b></header>
+<main><header>◆ GIOWA　 /　COMPANION <b>1.5.0.6</b></header>
 <h1>Laboratorio Pixel</h1>
 <div class="layout"><section><div id="stage"><button id="zoom">Ampliar</button><figure id="before" hidden><figcaption>Anterior · 1.5.0.2</figcaption><canvas id="old"></canvas></figure><figure><figcaption id="label">Actual</figcaption><canvas id="view"></canvas></figure></div>
 <nav><button id="back">◀</button><button id="play">Pausar</button><button id="next">▶</button><input type="range" id="seek" min="0" value="0"><output id="count"></output></nav>
@@ -16,14 +20,14 @@
 <aside><small>SECUENCIA</small><select id="actions"></select>
 <label>Velocidad <output id="rate"></output><input type="range" id="speed" min=".25" max="2" step=".25" value="1"></label>
 <label>Duración del cuadro (ms) <input id="ms" type="number" min="20" max="2000"></label>
-<label><input type="checkbox" id="line"> Vista ilustrada siempre</label><label><input type="checkbox" id="compare"> Comparar versiones</label>
+<label><input type="checkbox" id="line"> Usar ilustración 2D</label><label><input type="checkbox" id="compare"> Comparar versiones</label>
 <label><input type="checkbox" id="onion"> Mostrar pose anterior</label>
 <label><input type="checkbox" id="guides"> Guía de apoyo</label>
 <label><input type="checkbox" id="alt"> Shiny</label>
 <label><input type="checkbox" id="flip"> Mirar a la derecha</label>
 <button id="voice">▷ Escuchar saludo</button>
 <small>EXPORTAR SECUENCIA</small><nav><button id="png">PNG</button><button id="bin">RGB565</button><button id="json">JSON</button></nav>
-<p>Pixel de 480 px. Al ampliar se muestra una interpretación ilustrada de 960 px. Exportación de 60 × 60 px por cuadro. Los ajustes duran hasta cerrar o recargar esta página. El JSON incluye los tiempos y el formato para ESP32.</p></aside></div></main>
+<p>GBA clásico conserva los píxeles al ampliar. Elige Original para ver las poses de tu sprite. Exportación de 60 × 60 px por cuadro. Los ajustes duran hasta cerrar o recargar esta página. El JSON incluye los tiempos y el formato para ESP32.</p></aside></div></main>
 <script>const previous=(()=>{// Native 49 x 44 pixel reference, sampled from Giovanni's supplied GIF.
 const ref=new Image();ref.src='data:image/png;base64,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'
 const key='ABCDEFGHIJKLM'
@@ -278,31 +282,17 @@ function draw(g,t,s,e,start,palette){
 }
 
 const $=id=>document.getElementById(id)
-const list=[['Caminar',12,95,'walking'],['Salto',28,45,'🎉'],['Baile',20,65,'😀'],['Respirar',48,80,''],['Hablar',9,80,'speaking'],['Pensar',24,80,'🤔'],['Alerta',10,90,'🚨'],['Agua',10,90,'💦'],['Cariño',10,90,'💙'],['Dormir',20,90,'😴'],['Arrastrar',20,80,'dragging'],['Aterrizar',8,40,'🪶']]
+const list=[['Caminar',12,95,'walking'],['Salto',28,45,'🎉'],['Baile',20,65,'😀'],['Respirar',48,80,''],['Hablar',9,80,'speaking'],['Pensar',24,80,'🤔'],['Alerta',10,90,'🚨'],['Agua',10,90,'💦'],['Cariño',10,90,'💙'],['Dormir',20,90,'😴'],['Arrastrar',20,80,'dragging'],['Aterrizar',8,40,'🪶'],['Original',87,80,'original']]
 let i=0,times=[],frames=[],last=0,elapsed=0,playing=true
 const action=()=>list[$('actions').selectedIndex]
 function frame(j,render=draw){
  const [,n,ms,a]=action(),c=document.createElement('canvas');c.width=c.height=60
+ if(a==='original'){
+ const ctx=c.getContext('2d');if($('flip').checked){ctx.translate(60,0);ctx.scale(-1,1)}
+ ctx.drawImage(pose(j,$('alt').checked),0,0);return c
+ }
  render(c.getContext('2d'),j*ms,{[a]:true,travel:j*2,direction:$('flip').checked?1:-1},a,0,$('alt').checked?'shiny':'normal')
  return c
-}
-// Enlarge edges using adjacent colors, without mixing the palette.
-const enlarged=new WeakMap()
-function enhance(c){
- if(enlarged.has(c))return enlarged.get(c)
- let w=60,p=new Uint32Array(c.getContext('2d').getImageData(0,0,w,w).data.buffer)
- while(w<480){
-  let q=new Uint32Array(w*w*4)
-  for(let y=0;y<w;y++)for(let x=0;x<w;x++){
-   const k=y*w+x,m=4*y*w+2*x,v=p[k],u=y?p[k-w]:v,d=y<w-1?p[k+w]:v,l=x?p[k-1]:v,r=x<w-1?p[k+1]:v,edge=u!==d&&l!==r
-   q[m]=edge&&l===u?l:v;q[m+1]=edge&&u===r?r:v
-   q[m+w*2]=edge&&l===d?l:v;q[m+w*2+1]=edge&&r===d?r:v
-  }
-  p=q;w*=2
- }
- const out=document.createElement('canvas');out.width=out.height=w
- out.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(p.buffer),w,w),0,0)
- enlarged.set(c,out);return out
 }
 $('zoom').onclick=()=>{$('zoom').textContent=$('stage').classList.toggle('large')?'Cerrar':'Ampliar';show()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('stage').classList.contains('large'))$('zoom').click()})
@@ -388,7 +378,7 @@ function detail(g,j){
 function show(){
  for(const id of ['view','old']){
  if(id==='old'&&!$('compare').checked)continue
- const c=$(id);const hd=id==='view'&&($('line').checked||$('stage').classList.contains('large'))
+ const c=$(id);const hd=id==='view'&&$('line').checked&&action()[0]!=='Original'
  c.width=c.height=hd?960:480;const g=c.getContext('2d');if(hd)g.scale(2,2)
  g.imageSmoothingEnabled=false
  g.fillStyle='#16375033';g.beginPath();g.ellipse(242,450,151,14,0,0,Math.PI*2);g.fill()
@@ -397,10 +387,14 @@ function show(){
  for(let x=(i*24*($('flip').checked?-1:1))%72-72;x<480;x+=72)g.fillRect(x,462,28,4)
  }
  if($('guides').checked){g.fillStyle='#63fbd7';g.fillRect(0,448,480,3)}
- if(id==='view'&&$('onion').checked){g.globalAlpha=.28;if(hd)detail(g,(i+times.length-1)%times.length);else g.drawImage(enhance(frames[(i+times.length-1)%times.length]),0,0);g.globalAlpha=1}
- if(hd)detail(g,i);else g.drawImage(id==='old'?frame(i,previous):enhance(frames[i]),0,0,480,480)
+ if(id==='view'&&$('onion').checked){g.globalAlpha=.28;if(hd)detail(g,(i+times.length-1)%times.length);else g.drawImage(frames[(i+times.length-1)%times.length],0,0,480,480);g.globalAlpha=1}
+ if(hd)detail(g,i);else g.drawImage(id==='old'?frame(i,previous):frames[i],0,0,480,480)
  }
- $('label').textContent=action()[0]+' · 1.5.0.5'
+ $('line').disabled=action()[0]==='Original'
+ $('compare').disabled=$('line').disabled
+ $('before').hidden=$('compare').disabled||!$('compare').checked
+ $('label').textContent=action()[0]+($('line').checked&&!$('line').disabled?' · 2D':' · GBA')
+ $('view').style.imageRendering=$('line').checked&&!$('line').disabled?'auto':'pixelated'
  $('seek').value=i;$('count').value=(i+1)+' / '+times.length
  if(document.activeElement!==$('ms'))$('ms').value=times[i]
  Array.from($('film').children).forEach((b,j)=>b.classList.toggle('active',j===i))
@@ -430,7 +424,7 @@ function sheet(){
 ready.then(()=>{
  list.forEach(([name])=>$('actions').add(new Option(name,name)))
  $('actions').onchange=()=>{build(true);run(true)}
- $('line').checked=innerWidth>=900;$('line').onchange=show
+ $('line').checked=false;$('line').onchange=show
  $('compare').onchange=()=>{$('before').hidden=!$('compare').checked;show()}
  for(const id of ['alt','flip','guides','onion'])$(id).onchange=()=>build(false)
  $('play').onclick=()=>run(!playing);$('next').onclick=()=>go(i+1);$('back').onclick=()=>go(i-1)
@@ -448,5 +442,5 @@ ready.then(()=>{
  frames.forEach((c,j)=>{const p=c.getContext('2d').getImageData(0,0,60,60).data
  for(let k=0;k<p.length;k+=4)data.setUint16(j*7200+k/2,p[k+3]?((p[k]&248)<<8)|((p[k+1]&252)<<3)|(p[k+2]>>3):0xf81f,true)})
  save(new Blob([data]),'bin')}
- window.addEventListener("resize",show);build(true);requestAnimationFrame(loop)
+ window.addEventListener("resize",show);if(location.hash==='#original')$('actions').value='Original';build(true);requestAnimationFrame(loop)
 }).catch(err=>{$('label').textContent=String(err)})</script></html>
